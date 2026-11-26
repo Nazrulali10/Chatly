@@ -24,6 +24,7 @@ function App() {
 
 
 useEffect(() => {
+  alert(" note: This project is hosted on a free-tier server. It may take up to 1 minute to start on your first visit. Thanks for your patience!");
   const checkAuth = async () => {
     try {
       setIsCheckingAuth(true)

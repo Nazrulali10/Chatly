@@ -31,18 +31,18 @@ export default function HomePage({
   }, [onlineUsers, setonlineUsers, authUser?._id, socket]);
 
   return (
-    <div className="flex flex-row">
+    <div className="flex">
       {/* Desktop view*/}
       {!isMobile ? (
         <>
-          <div className="flex flex-col w-100 h-svh bg-zinc-900 border-r-2 border-zinc-800">
+          <div className="flex flex-col w-100 h-[calc(100vh-5rem)] bg-zinc-900 border-r-2 border-zinc-800">
             <Sidebartop onlineUsers={onlineUsers} />
             <Sidebar
               onlineUsers={onlineUsers}
               setselectedUser={setselectedUser}
             />
           </div>
-          <div className="h-fit w-full bg-zinc-900">
+          <div className="h-[calc(100vh-5rem)] w-full bg-zinc-900">
             {selectedUser ? (
               <Chatselected
                 socket={socket}
@@ -61,7 +61,7 @@ export default function HomePage({
         <>
           {!selectedUser ? (
             <div
-              className="flex flex-col w-100 h-screen bg-zinc-900 border-r-2 "
+              className="flex flex-col w-100 h-[calc(100vh-5rem)] bg-zinc-900 border-r-2 "
               style={{ width: "100%" }}
             >
               <Sidebartop onlineUsers={onlineUsers} />
@@ -72,7 +72,7 @@ export default function HomePage({
             </div>
           ) : (
             <div
-              className="h-screen w-full bg-zinc-900"
+              className="h-[calc(100vh-5rem)] w-full bg-zinc-900"
               style={{ width: "100%" }}
             >
               <Chatselected

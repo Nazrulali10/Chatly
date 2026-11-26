@@ -4,6 +4,7 @@ import Chatinput from "./Chatinput";
 import ScrollToBottom from "react-scroll-to-bottom";
 import BASE_URL from "../config";
 import Chatanimation from "./Chatanimation";
+import Nochatselected from "./Nochatselected";
 
 export default function Chatselected({
   selectedUser,
@@ -37,7 +38,7 @@ export default function Chatselected({
   }, [selectedUser._id, messages, socket]);
 
   return (
-    <div className="flex flex-col h-dvh w-full overflow-hidden">
+    <div className="flex flex-col h-full w-full overflow-hidden">
       <Chatheader
         onlineUsers={onlineUsers}
         selectedUser={selectedUser}
@@ -46,7 +47,7 @@ export default function Chatselected({
 
       <ScrollToBottom className="flex-1 overflow-y-auto  px-4 md:px-12 md:py-3">
         {messages.length > 0 ? (
-          <div className="h-full">
+          <div className="h-full ">
             {messages.map((message) => (
               <div
                 className={
@@ -56,8 +57,15 @@ export default function Chatselected({
                 }
                 key={message._id}
               >
+                 <div className="text-white font-semibold text-xs md:text-xs mb-1">
+                    <p>
+                      {message.senderid === authUser._id
+                        ? authUser.fullname
+                        : selectedUser.fullname}
+                    </p>
+                  </div>
                 <img
-                  className="w-9 md:w-12 h-9 md:h-12 border rounded-full object-cover"
+                  className="w-9 md:w-12 h-9 md:h-12 border rounded-full object-cover "
                   src={
                     message.senderid === authUser._id
                       ? authUser.profilepic || "/profile.png"
@@ -66,14 +74,11 @@ export default function Chatselected({
                   alt="profile"
                 />
 
-                <div className="relative flex flex-col p-2 md:p-4 bg-amber-500 border rounded-2xl opacity-90 md:max-w-md max-w-xs mb-4 gap-1">
-                  <div className="text-white font-semibold text-xs md:text-xs mb-1">
-                    <p>
-                      {message.senderid === authUser._id
-                        ? authUser.fullname
-                        : selectedUser.fullname}
-                    </p>
-                  </div>
+                <div className={`relative flex flex-col   text-center min-w-20 max-w-100 px-3 py-2   rounded-3xl mb-4 ${message.senderid === authUser._id
+                    ? "bg-zinc-800 text-gray-300"
+                    : "bg-amber-600 text-black"
+                }`}>
+                 
 
                   {message.image && (
                     <img
@@ -84,10 +89,10 @@ export default function Chatselected({
                   )}
 
                   {message.text && (
-                    <p className="text-sm text-black">{message.text}</p>
+                    <p className="text-base break-words ">{message.text}</p>
                   )}
 
-                  <div className="text-[8px] self-end text-gray-100">
+                  {/* <div className="text-xs self-end  text-gray-300">
                     <p>
                       {new Date(message.timestamp).getHours()}:
                       {new Date(message.timestamp)
@@ -95,18 +100,13 @@ export default function Chatselected({
                         .toString()
                         .padStart(2, "0")}
                     </p>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="h-full flex items-center justify-center text-gray-500">
-            <div className="flex flex-col h-32 w-32 items-center">
-              <Chatanimation className />
-              <p className="mt-2 text-sm">No messages</p>
-            </div>
-          </div>
+          <Nochatselected/>
         )}
       </ScrollToBottom>
 

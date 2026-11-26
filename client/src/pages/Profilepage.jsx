@@ -2,6 +2,7 @@ import { Camera } from "lucide-react";
 import BASE_URL from "../config";
 
 export default function Profilepage({ authUser, setauthUser }) {
+  const profileFields = [{label:"Name",value:authUser.fullname} ,{label:"Email",value: authUser.email} ]
   const handleImageUpload = (e) => {
     try {
       const file = e.target.files[0];
@@ -24,13 +25,13 @@ export default function Profilepage({ authUser, setauthUser }) {
     }
   };
   return (
-    <div className="bg-zinc-900 flex h-[calc(100vh-60px)] w-full items-center justify-center px-10 md:p-0">
-      <div className="flex md:flex-row flex-col bg-neutral-800 md:p-6  md:gap-5 rounded-2xl shadow-md">
+    <div className=" h-[calc(100vh-5rem)] flex w-full bg-zinc-900 justify-center px-10 md:p-0">
+      <div className="flex md:flex-row flex-col bg-neutral-800 p-6 mt-15 h-120 md:h-80 rounded-2xl">
         <div className="flex flex-col md:p-6 p-4 items-center gap-4 md:gap-4">
           <h1 className="text-2xl md:text-3xl text-white ">Profile</h1>
-          <div className="relative ">
+          <div className="relative h-32 w-32 md:h-40 md:w-40">
             <img
-              className="border-2 border-white rounded-full h-35 w-35 md:h-50 md:w-50 object-cover"
+              className="border-2 border-white rounded-full h-32 w-32 md:h-40 md:w-40 object-cover"
               src={authUser.profilepic || "/profile.png"}
               alt="profile"
             />
@@ -50,26 +51,22 @@ export default function Profilepage({ authUser, setauthUser }) {
           </div>
         </div>
         <div className="flex flex-col p-6">
-          <span className="text-green-400 mb-3 text-sm f">Active</span>
-          
-          <label className="text-white  text-sm">
-            Name:
-            <input
-              type="text"
-              className=" border ml-2  border-md px-4 py-3 text-gray-200 rounded-2xl  border-amber-500 mb-4 text-xs"
-              value={authUser.fullname}
-              readOnly
-            />
-          </label>
-          <label className="text-white text-sm">
-            Email: {" "}
-            <input
-              type="text"
-              className="border ml-2   border-md px-4 py-3 text-gray-200  rounded-2xl border-amber-500 text-xs"
-              value={authUser.email}
-              readOnly
-            />
-          </label>
+          <span className="text-green-400 mb-3 text-sm ">Active</span>
+          <div className="flex flex-col gap-6">
+          {
+            profileFields.map((item,i)=>(
+              <div className="flex  justify-center items-center md:flex-row gap-2" key={i}>
+              <p className="text-gray-300">{item.label} </p>
+                <input  type="text"
+              className=" border  px-4 py-3 text-gray-200 rounded-2xl  border-amber-500  text-xs"
+              value={item.value}
+              readOnly />
+             
+              </div>
+            ))
+          }
+          </div>
+         
         </div>
       </div>
     </div>

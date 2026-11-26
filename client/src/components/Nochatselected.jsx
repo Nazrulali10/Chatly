@@ -4,12 +4,12 @@ import Chatanimation from "./Chatanimation";
 
 export default function Nochatselected() {
     return (
-        <div className="flex flex-col items-center justify-center h-screen text-center px-4">
-            <div className="h-30 w-30 mb-4">
+        <div className="flex flex-col items-center justify-center h-full ">
+            <div className="h-25 w-25">
                 <Chatanimation />
             </div>
-            <p className="text-white text-xs md:text-sm ">
-                Click a chat to start a conversation
+            <p className="text-gray-400 text-xs md:text-sm mt-2">
+                 start a conversation
             </p>
         </div>
     );
